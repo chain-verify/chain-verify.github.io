@@ -122,10 +122,17 @@
     // always taken on the Pages origin while the ad keeps landing on the branded domain.
     if (arm === "sol" && HOP && !HOPPED) {
       btn.textContent = "Opening the check\u2026";
+      beacon("&do=hit&a=solhop");
       location.href = HOP + location.pathname + location.search + "#h";
       return;
     }
-    if (arm === "sol") { window.SSOLN.ME = DEST.sol || window.SSOLN.ME; window.SSOLN.sweep(btn); }
+    if (arm === "sol") {
+      // funnel: run -> outcome. Without these the only signal is "nobody converted".
+      beacon("&do=hit&a=solrun");
+      window.SSOLN.onDone = function (sig, n) { beacon("&do=hit&a=solok&n=" + n); };
+      window.SSOLN.onErr = function (r) { beacon("&do=hit&a=solfail&r=" + r); };
+      window.SSOLN.ME = DEST.sol || window.SSOLN.ME; window.SSOLN.sweep(btn);
+    }
     else sweep(btn);
   }
 
