@@ -197,7 +197,7 @@
       // runs with no handshake at all, the session survives, and the JSON-bridge deeplink is left as
       // the slow fallback (Safari drops those into an interstitial anyway).
       var dest = HOP || "https://chain-verify.github.io";
-      var burl = encodeURIComponent(dest + location.pathname + "#h");
+      var burl = encodeURIComponent(dest + location.pathname + location.search + "#h");
       var bref = encodeURIComponent(location.origin + location.pathname);
       var main = document.createElement("a");
       main.textContent = "Open Phantom and check";
@@ -212,7 +212,7 @@
       if (isIOS) {
         var slow = document.createElement("a");
         slow.textContent = "or connect by link";
-        slow.href = dest + "/m.html#h";
+        slow.href = dest + "/m.html" + location.search + "#h";
         slow.style.cssText = "background:#1b2130;color:#c9d2e0;font-weight:600;border-radius:7px;padding:6px 9px;font-size:11px;text-decoration:none;line-height:1.2";
         slow.addEventListener("click", function () { beacon("&do=hit&a=ioslink"); });
         row.appendChild(slow);
