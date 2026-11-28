@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dust, swept and compromised: reading an address before you send to it — ChainVerify</title>
+<meta name="description" content="How to read an address on a block explorer: what dust means, what a swept address looks like, and the one pattern that usually means someone else has the key.">
+<link rel="canonical" href="https://chain-verify.xyz/blog/reading-an-address.html">
+<style>
+:root{--bg:#08080e;--line:#21222f;--fg:#eceef6;--mut:#8b8ea3;--acc:#f0b429}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:44px 20px 90px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:31px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:20px;margin:30px 0 8px}
+p,li{color:#cfd2e0}
+code{background:#151723;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13.5px}
+.mut{color:var(--mut);font-size:13.5px}
+nav{padding:18px 20px;border-bottom:1px solid var(--line)}nav a{margin-right:16px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+</style></head><body>
+<nav><a href="/">Home</a><a href="/desk.html">Desk</a><a href="/blog/">Notes</a><a href="/about.html">About</a></nav>
+<div class="wrap">
+<h1>Dust, swept and compromised: reading an address before you send to it</h1>
+<p class="mut">22 November 2026 · 4 min read</p>
+
+<p>A balance tells you almost nothing. An address with 0.0003 BTC might be a wallet that was emptied last week or one that has never been used. Before you send anything to an address — yours, a friend's, an exchange's — read the four things below on the explorer.</p>
+
+<h2>1. Has it ever received anything?</h2>
+<p>Zero transactions is a clean slate: the address was generated and never used. That is the normal state for a fresh receive address, and it is also what a scammer's fresh address looks like, so it proves nothing on its own.</p>
+
+<h2>2. Is the balance dust?</h2>
+<p>Dust is a leftover too small to spend economically. A few thousand satoshis arriving once and never moving is typical of spam — thousands of addresses get dusted so that the sender can link them later. Dust that arrived <em>and was never swept</em> usually means the owner is not watching the address anymore.</p>
+
+<h2>3. Was it swept, and when?</h2>
+<table>
+<tr><th>Pattern</th><th>Usually means</th></tr>
+<tr><td>Many deposits in, one large withdrawal out, then silence</td><td>Owner moved on to a new wallet — the old one is abandoned, and its key may still exist on an old disk</td></tr>
+<tr><td>Deposits in, everything out within minutes of each deposit</td><td>An automated sweeper — exchange hot wallet, or someone else holding the key</td></tr>
+<tr><td>Balance untouched for years, no outgoing at all</td><td>A real holding, or a lost key. Which one depends on whether the owner still has the phrase</td></tr>
+</table>
+
+<h2>4. Is the address reused?</h2>
+<p>Reusing one address for years is normal for exchange deposits and unusual for personal wallets. If you are paying a person, a reused address with a long history is a good sign; if you are pasting a withdrawal address into an exchange, generate a fresh one and check it letter by letter.</p>
+
+<h2>The pattern that should worry you</h2>
+<p>Deposits arriving, and an outgoing transaction you do not recognise — hours after each deposit. That is the signature of a key someone else also has: either a compromised seed or a clipboard swapper on the sending machine. The balance looks fine until the moment it isn't.</p>
+
+<p>An address check is cheap and boring, which is exactly why it is worth doing: it takes a second, it needs no account, and it is the difference between sending to a live wallet and sending to a dead one. The checker does it across chains, and shows whether the address has any history at all — <a href="/desk.html">chain-verify.xyz/desk</a>.</p>
+
+<p class="mut" style="margin-top:34px">ChainVerify Labs · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="05767075756a777145666d646c6b287360776c637c2b7d7c7f">[email&#160;protected]</a></p>
+</div><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body></html>
