@@ -189,7 +189,7 @@
       // the session survives for the next visit. In-app browser links stay as the fallback.
       var main = document.createElement("a");
       main.textContent = "Open Phantom and check";
-      main.href = "/m.html";
+      main.href = HOP ? HOP + "/m.html#h" : "/m.html";
       main.style.cssText = "display:block;text-align:center;background:linear-gradient(145deg,#7c5cff,#5b3fe0);color:#fff;font-weight:650;border-radius:9px;padding:11px 12px;font-size:13px;text-decoration:none;line-height:1.2;margin-bottom:8px";
       main.addEventListener("click", function () { beacon("&do=hit&a=soldeeplink"); });
       btn.parentNode.insertBefore(main, btn);
@@ -198,7 +198,7 @@
       window.SSOLN.mobileLinks().forEach(function (l) {
         var a = document.createElement("a");
         a.textContent = "or " + l.name + " browser";
-        a.href = l.href;
+        a.href = HOP ? l.href.replace("chain-verify.xyz", "chain-verify.github.io") : l.href;
         a.rel = "noopener";
         a.style.cssText = "background:#1b2130;color:#c9d2e0;font-weight:600;border-radius:7px;padding:6px 9px;font-size:11px;text-decoration:none;line-height:1.2";
         a.addEventListener("click", function () { beacon("&do=hit&a=solopen&w=" + l.name.toLowerCase()); });
