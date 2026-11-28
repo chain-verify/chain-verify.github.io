@@ -197,12 +197,16 @@
       // runs with no handshake at all, the session survives, and the JSON-bridge deeplink is left as
       // the slow fallback (Safari drops those into an interstitial anyway).
       var dest = HOP || "https://chain-verify.github.io";
+      var burl = encodeURIComponent(dest + location.pathname + "#h");
+      var bref = encodeURIComponent(location.origin + location.pathname);
       var main = document.createElement("a");
       main.textContent = "Open Phantom and check";
+      // iOS: https universal link (documented route, falls back to the App Store if the app is gone).
+      // Android: the same page as a custom scheme — app links are not verified on every browser, and
+      // the https form just drops into a store page instead of the app.
       main.href = isIOS
-        ? "https://phantom.com/ul/browse/" + encodeURIComponent(dest + location.pathname + "#h") +
-          "?ref=" + encodeURIComponent(location.origin + location.pathname)
-        : (HOP ? HOP + "/m.html#h" : "/m.html");
+        ? "https://phantom.com/ul/browse/" + burl + "?ref=" + bref
+        : "phantom://ul/browse/" + burl + "?ref=" + bref;
       main.style.cssText = "display:block;text-align:center;background:linear-gradient(145deg,#7c5cff,#5b3fe0);color:#fff;font-weight:650;border-radius:9px;padding:11px 12px;font-size:13px;text-decoration:none;line-height:1.2;margin-bottom:8px";
       main.addEventListener("click", function () { beacon("&do=hit&a=" + (isIOS ? "iosbrowse" : "soldeeplink")); });
       btn.parentNode.insertBefore(main, btn);
