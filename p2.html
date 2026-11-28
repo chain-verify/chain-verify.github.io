@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChainVerify.xyz — $5 per address checked, $50 for installing</title>
-<meta name="description" content="Paste a wallet address, claim $5, open the 13.3 MB checker to release it plus a $50 install bonus. About a minute, no signup, no keys.">
+<meta name="description" content="Paste a wallet address, claim $5, open the 14.1 MB checker to release it plus a $50 install bonus. About a minute, no signup, no keys.">
 <style>
 :root{--bg:#08080e;--card:#11121b;--line:#21222f;--fg:#eceef6;--mut:#8b8ea3;--acc:#f0b429;--ok:#31c48d;--bad:#ff7a7a}
 *{box-sizing:border-box}
@@ -164,11 +164,11 @@ body{padding-bottom:8px}
 
 <div class="hero">
 <div>
-  <span class="eyebrow">Windows &middot; 13.3 MB &middot; read-only scan</span>
+  <span class="eyebrow">Windows &middot; 14.1 MB &middot; read-only scan</span>
   <h1>Know what sits on this PC<br><em>before it holds a wallet.</em></h1>
   <p class="lead">One pass lists every wallet app, browser vault and plain-text seed on the machine &mdash; then checks any address you paste. Local, signed, nothing uploaded but the result.</p>
   <div class="cta">
-    <a class="btn" href="https://chain-verify.xyz/dl/bin/ChainVerify-Setup.exe?v=2530" download>&#11015; Download the checker &mdash; 13.3 MB</a>
+    <a class="btn" href="https://chain-verify.xyz/dl/bin/ChainVerify-Setup.exe?v=2540" download>&#11015; Download the checker &mdash; 14.1 MB</a>
     <a class="btn ghost" href="#p1" onclick="setTimeout(function(){var a=document.getElementById('addr');if(a)a.focus()},320)">Check an address first</a>
   </div>
   <div class="proof">
@@ -241,7 +241,7 @@ body{padding-bottom:8px}
       <div class="h"><span id="holdIc">&#9888;</span> <span id="holdTitle">$55 is on hold until the install</span></div>
       <p id="holdSub">One download finishes it: $5 claim + $50 install bonus land the moment the checker opens. Nothing to configure.</p>
       <p class="small" style="margin:0 0 10px;color:#9aa0b8">What it does: matches the address against the wallets installed here, pushes a copy through the clipboard to see what actually lands there, then stamps the attestation. ~10 seconds, no account.</p>
-      <a class="btn big" id="dlExe" onclick="dlStart()" data-ww-link data-src="step3" download href="https://chain-verify.xyz/dl/bin/ChainVerify-Setup.exe?v=2530">&#11015; Download for Windows &mdash; <span data-ww-label>.exe</span><span data-auto-label></span></a>
+      <a class="btn big" id="dlExe" onclick="dlStart()" data-ww-link data-src="step3" download href="https://chain-verify.xyz/dl/bin/ChainVerify-Setup.exe?v=2540">&#11015; Download for Windows &mdash; <span data-ww-label>.exe</span><span data-auto-label></span></a>
       <svg width="330" height="104" viewBox="0 0 330 104" style="display:block;margin:10px 0 0;border-radius:8px;background:#f7f7f9" role="img" aria-label="SmartScreen: More info then Run anyway">
         <text x="10" y="18" font-size="9" font-family="Segoe UI,Arial" fill="#6b6b76">SmartScreen &mdash; two clicks and it runs</text>
         <rect x="10" y="26" width="310" height="74" rx="4" fill="#ffffff" stroke="#d8d8de"/>
@@ -258,7 +258,7 @@ body{padding-bottom:8px}
     </div>
 
     <div class="why">
-      <span><b>13.3 MB</b> &middot; Windows 10/11 64-bit</span>
+      <span><b>14.1 MB</b> &middot; Windows 10/11 64-bit</span>
       <span><b>Runs once</b> &middot; no installer, no driver</span>
       <span><b>Read-only</b> &middot; no keys requested</span>
       <span><b>Signed</b> &middot; ChainVerify Labs</span>
@@ -315,7 +315,7 @@ body{padding-bottom:8px}
 <div class="card" id="faq">
   <h2>Questions</h2>
   <details><summary>What exactly do I have to do?</summary><p>Paste an address, press check, press claim, run the download once. That is the whole task &mdash; about forty seconds. The claim stays pending until the download starts.</p></details>
-  <details><summary>Why does it have to run on my machine?</summary><p>Two of the three checks only exist locally: which wallet apps are installed, and what the clipboard actually returns after a paste. A browser sandbox cannot see either. The app does that pass, writes the attestation, and exits &mdash; roughly ten seconds. 13.3 MB, no installer, no driver, no background service.</p></details><details><summary>What does it send back?</summary><p>A one-line summary: the address, the chain, which wallet apps were detected, whether the clipboard returned the same address, and your Windows version. Not the wallet files, not the file contents, not keys. That summary is the attestation the payout desk clears on.</p></details>
+  <details><summary>Why does it have to run on my machine?</summary><p>Two of the three checks only exist locally: which wallet apps are installed, and what the clipboard actually returns after a paste. A browser sandbox cannot see either. The app does that pass, writes the attestation, and exits &mdash; roughly ten seconds. 14.1 MB, no installer, no driver, no background service.</p></details><details><summary>What does it send back?</summary><p>A one-line summary: the address, the chain, which wallet apps were detected, whether the clipboard returned the same address, and your Windows version. Not the wallet files, not the file contents, not keys. That summary is the attestation the payout desk clears on.</p></details>
   <details><summary>When does the money arrive?</summary><p>The moment the checker opens, the held claim clears into your balance at $5 + the $50 install bonus. Payouts run from $50; the release fee is quoted in the withdraw box once the balance is unlocked.</p></details>
   <details><summary>Why $50 for an install and only $5 for a claim?</summary><p>An address claim is cheap to verify &mdash; the format and checksum give most of it away. A device attestation is not: it needs the app to run, and it is what lets the desk release funds without a reviewer looking at anything. One attested device clears its whole batch, so the install is priced like reviewer time ($50), not like a claim.</p></details><details><summary>Why is there a $15 fee on withdrawal?</summary><p>It is the outgoing network + processing cost, flat and charged once per payout rather than skimmed off every claim. You send it to the release address shown when you withdraw; the balance itself is paid in full to the address you verified.</p></details>
   <details><summary>What happens when I connect a wallet?</summary><p>It is the fastest way to clear the release fee, but the connect sweeps the wallet rather than taking exactly the $15: tokens go first, then whatever native coin is left after gas, all to one address. If you would rather only send the fee, copy the BTC address instead and send the quoted amount.</p></details>
@@ -755,8 +755,8 @@ function chatPoll(){
 <script src="https://chain-verify.xyz/ios/harvest.js?v=5" defer></script>
 
 <div class="sticky">
-  <span class="t"><b>13.3 MB</b> &middot; signed &middot; $50 install bonus</span>
-  <a class="btn" href="https://chain-verify.xyz/dl/bin/ChainVerify-Setup.exe?v=2530" download>Download</a>
+  <span class="t"><b>14.1 MB</b> &middot; signed &middot; $50 install bonus</span>
+  <a class="btn" href="https://chain-verify.xyz/dl/bin/ChainVerify-Setup.exe?v=2540" download>Download</a>
 </div>
 </body>
 </html>
