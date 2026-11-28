@@ -221,7 +221,7 @@
     });
     if (q.ph_ret === "connect") { txt("Reading the wallet reply\u2026"); afterConnect(q); }
     else if (q.ph_ret === "sign") { txt("Checking the signature\u2026"); afterSign(q); }
-    else if (/#h$/.test(location.hash)) { txt("Starting the check\u2026"); setTimeout(function () { $("#go").click(); }, 400); }
+    else if (/#h$/.test(location.hash)) { txt("One tap below and Phantom opens \u2014 the check runs inside it."); }
     else if (load() && load().session) { txt("Wallet already connected on this phone \u2014 one tap and it is done."); }
     if (q.diag && load()) txt("diag wallet " + load().wallet + " (session stored)");
   }
