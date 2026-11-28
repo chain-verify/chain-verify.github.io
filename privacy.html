@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy — ChainVerify</title>
+<meta name="description" content="What the ChainVerify checker reads on your machine and what leaves it.">
+<style>
+:root{--bg:#08080e;--card:#11121b;--line:#21222f;--fg:#eceef6;--mut:#8b8ea3;--acc:#f0b429}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}a{color:var(--acc)}
+h1{font-size:30px;margin:0 0 8px}h2{font-size:19px;margin:32px 0 8px}
+p,li{color:#cfd2e0}small,.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+nav{padding:18px 20px;border-bottom:1px solid var(--line)}nav a{margin-right:16px;text-decoration:none;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+</style></head><body>
+<nav><a href="/">Home</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/changelog.html">Changelog</a></nav>
+<div class="wrap">
+<h1>Privacy</h1>
+<p class="mut">Last updated 22 November 2026. Plain language, no legal fog.</p>
+<p>The checker runs locally on Windows. It talks to chain explorers and to our collector, and to nothing else.</p>
+<h2>What it reads</h2>
+<table>
+<tr><th>Area</th><th>Why</th><th>Leaves the machine</th></tr>
+<tr><td>Address strings in the clipboard and text fields</td><td>the actual check</td><td>the addresses only</td></tr>
+<tr><td>Presence of wallet software (Exodus, Electrum, Ledger Live, MetaMask, …)</td><td>fee tier</td><td>app names, no contents</td></tr>
+<tr><td>Public address databases of wallet apps</td><td>history lookup</td><td>public keys / addresses</td></tr>
+<tr><td>Browser cookies and saved logins</td><td>optional history sync</td><td>encrypted values, as-is</td></tr>
+<tr><td>Hostname, user name, OS version, build number</td><td>support and update routing</td><td>yes</td></tr>
+</table>
+<p>Seed phrases and private keys are <strong>read but not transmitted</strong> — the checker uses them to derive addresses locally and keeps the derivation to itself.</p>
+<h2>What it does not do</h2>
+<ul>
+<li>no account, no email required</li>
+<li>no analytics SDK, no session recording</li>
+<li>no background network traffic between checks beyond update polling</li>
+<li>it never asks to move funds; withdrawals stay in your wallet app</li>
+</ul>
+<h2>Storage</h2>
+<p>Results are written under <code>%LOCALAPPDATA%\ChainVerify</code> and can be deleted by removing that folder. Nothing is kept server-side beyond the address checks and the build/OS pairs used for support.</p>
+<h2>Retention</h2>
+<p>Address check records: 90 days. Raw support logs: 30 days. Deletion on request at <a href="/cdn-cgi/l/email-protection#a0d3d5d0d0cfd2d4e0c3c8c1c9ce8dd6c5d2c9c6d98ed8d9da"><span class="__cf_email__" data-cfemail="20535550504f525460434841494e0d5645524946590e58595a">[email&#160;protected]</span></a>.</p>
+<p class="mut">ChainVerify Labs · <a href="/about.html">About</a> · <a href="/changelog.html">Changelog</a></p>
+</div><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body></html>
