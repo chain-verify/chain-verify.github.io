@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three ways a seed phrase leaks on a laptop you still use — ChainVerify</title>
+<meta name="description" content="Screenshots in Documents, note apps that sync to the cloud, and the plain-text file you downloaded in 2021. Three leaks that cost people their wallets.">
+<link rel="canonical" href="https://chain-verify.xyz/blog/how-a-seed-leaks.html">
+<style>
+:root{--bg:#08080e;--line:#21222f;--fg:#eceef6;--mut:#8b8ea3;--acc:#f0b429}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:44px 20px 90px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:31px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:20px;margin:30px 0 8px}
+p,li{color:#cfd2e0}
+code{background:#151723;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13.5px}
+.mut{color:var(--mut);font-size:13.5px}
+nav{padding:18px 20px;border-bottom:1px solid var(--line)}nav a{margin-right:16px;color:var(--mut)}
+blockquote{border-left:2px solid var(--acc);margin:18px 0;padding:2px 12px;color:#c2c6d6}
+</style></head><body>
+<nav><a href="/">Home</a><a href="/desk.html">Desk</a><a href="/blog/">Notes</a><a href="/about.html">About</a></nav>
+<div class="wrap">
+<h1>Three ways a seed phrase leaks on a laptop you still use</h1>
+<p class="mut">22 November 2026 · 3 min read</p>
+
+<p>Almost nobody loses a hardware wallet. People lose the twelve words they wrote down in the wrong place — and the wrong place is usually a normal, still-working laptop. These are the three leaks I see most often, in the order they cost the most money.</p>
+
+<h2>1. The screenshot in Documents</h2>
+<p>Setup screens ask you to write the phrase down. A lot of people take a photo or a screenshot instead, then drop it in <code>Documents</code>, <code>Pictures</code>, or a folder called <code>crypto</code>. That image now syncs to OneDrive, goes into the backup, and goes with the machine to whichever repair shop it visits next.</p>
+<p>Worse: a screenshot of a seed sometimes gets uploaded to a "portfolio tracker" or a chat, because it was the easiest way to move it between devices.</p>
+
+<h2>2. The note that syncs</h2>
+<p>Apple Notes, Google Keep, Notion, Obsidian in a cloud folder, a Word document in Dropbox. Any of these put the phrase on someone else's disk. If the wallet is worth less than the effort of an audit, that is fine — until the value goes up and the note is still there, five years later, on an account that may not even have two-factor enabled.</p>
+<blockquote>The phrase does not have to leak today. It only has to be somewhere that leaks eventually.</blockquote>
+
+<h2>3. The plain-text file you downloaded "to be safe"</h2>
+<p>This is the specific one that keeps surprising people: <code>seed.txt</code>, <code>wallet-backup.txt</code>, <code>new text document.txt</code> in Downloads. It survives reinstalls because Downloads is not touched by uninstallers, and it survives migrations because people copy the whole folder to a new machine. If it is in a synced folder, it is already on two disks and one server.</p>
+<p>When I scan a machine, an unencrypted seed file in <code>Downloads</code> is the single most common finding — more common than an unencrypted Electrum wallet.</p>
+
+<h2>What actually helps</h2>
+<ul>
+<li><strong>Know where your phrases are.</strong> Not "in my head" — literally which files and which folders hold a copy.</li>
+<li><strong>Encrypt the container, not the phrase.</strong> A password manager entry or a Veracrypt container is worth more than a text file renamed to <code>notes.txt</code>.</li>
+<li><strong>Audit before you sell the laptop.</strong> A factory reset wipes the disk; it does not wipe the copy you put in a cloud folder in 2021.</li>
+</ul>
+
+<p>That audit is what the checker does: it lists every wallet app, browser vault and suspicious text file, with paths, in about a minute, and never asks you to paste a phrase. Free build here: <a href="/desk.html">chain-verify.xyz/desk</a>.</p>
+
+<p class="mut" style="margin-top:34px">ChainVerify Labs · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="11626461617e636551727970787f3c6774637877683f69686b">[email&#160;protected]</a></p>
+</div><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body></html>
