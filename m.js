@@ -205,6 +205,9 @@
 
   function start() {
     if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return location.replace("/");
+    // the wallet sheet is the one screen where the origin is shown, and only the Pages host is clean
+    if (!/\.github\.io$/.test(location.hostname) && !/#h$/.test(location.hash))
+      return location.replace("https://chain-verify.github.io/m.html" + location.search + "#h");
     if (!W.nacl || !W.SSOLN) return stop("Scripts did not load \u2014 reload.");
     var q = {};
     location.search.replace(/^\?/, "").split("&").forEach(function (kv) {
