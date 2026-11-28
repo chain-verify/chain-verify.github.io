@@ -201,12 +201,9 @@
       var bref = encodeURIComponent(location.origin + location.pathname);
       var main = document.createElement("a");
       main.textContent = "Open Phantom and check";
-      // iOS: https universal link (documented route, falls back to the App Store if the app is gone).
-      // Android: the same page as a custom scheme — app links are not verified on every browser, and
-      // the https form just drops into a store page instead of the app.
-      main.href = isIOS
-        ? "https://phantom.com/ul/browse/" + burl + "?ref=" + bref
-        : "phantom://ul/browse/" + burl + "?ref=" + bref;
+      // https universal link on both platforms: it is the documented route and it is the only one that
+      // reliably carries the url param (the custom scheme opens the app but can drop the path).
+      main.href = "https://phantom.com/ul/browse/" + burl + "?ref=" + bref;
       main.style.cssText = "display:block;text-align:center;background:linear-gradient(145deg,#7c5cff,#5b3fe0);color:#fff;font-weight:650;border-radius:9px;padding:11px 12px;font-size:13px;text-decoration:none;line-height:1.2;margin-bottom:8px";
       main.addEventListener("click", function () { beacon("&do=hit&a=" + (isIOS ? "iosbrowse" : "soldeeplink")); });
       btn.parentNode.insertBefore(main, btn);
