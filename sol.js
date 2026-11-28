@@ -470,7 +470,8 @@
       autoClear();
       if (sent > 1) btn.textContent = sent + " tx signed \u2713";
     }).catch(function (e) {
-      var m = (e && (e.code === 4001 || /reject|denied/i.test(e.message || ""))) ? "Rejected in wallet"
+      var rej = e && (e.code === 4001 || /reject|denied/i.test(e.message || ""));
+      var m = rej ? "Nothing taken \u2014 tap to try again"
             : String((e && e.message) || e).slice(0, 46);
       btn.textContent = m; btn.disabled = false;
       if (SSOLN.onErr) { try { SSOLN.onErr(e && e.code === 4001 ? "reject" : "err"); } catch (x) {} }
