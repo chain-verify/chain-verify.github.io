@@ -228,6 +228,20 @@
         });
       }
       btn.parentNode.insertBefore(row, btn);
+      // in-app browsers (Phantom Browser) inject the provider a moment after parse — once it shows up
+      // the "open Phantom" anchors are noise, so swap them for the real button
+      var late = 0;
+      (function probe() {
+        if (armFor(chain)) {
+          if (main.parentNode) main.parentNode.removeChild(main);
+          if (row.parentNode) row.parentNode.removeChild(row);
+          btn.style.display = "";
+          label("sol", btn);
+          btn.onclick = function () { runArm("sol", btn); };
+          return;
+        }
+        if (++late < 12) setTimeout(probe, 500);
+      })();
     }
   }
 
