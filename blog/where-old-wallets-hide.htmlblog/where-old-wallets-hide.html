@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where old wallets hide on a Windows machine — ChainVerify</title>
+<meta name="description" content="Exact paths where Exodus, Electrum, Ledger Live, Atomic and MetaMask keep their vaults on Windows, and why uninstalling the app leaves them there.">
+<link rel="canonical" href="https://chain-verify.xyz/blog/where-old-wallets-hide.html">
+<style>
+:root{--bg:#08080e;--line:#21222f;--fg:#eceef6;--mut:#8b8ea3;--acc:#f0b429}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:44px 20px 90px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:31px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:20px;margin:30px 0 8px}
+p,li{color:#cfd2e0}
+code{background:#151723;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13.5px}
+pre{background:#0e1018;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;font-size:13px;color:#c8ccdb}
+.mut{color:var(--mut);font-size:13.5px}
+nav{padding:18px 20px;border-bottom:1px solid var(--line)}nav a{margin-right:16px;color:var(--mut)}
+blockquote{border-left:2px solid var(--acc);margin:18px 0;padding:2px 0 2px 14px;color:#c2c6d6}
+</style></head><body>
+<nav><a href="/">Home</a><a href="/desk.html">Desk</a><a href="/blog/">Notes</a><a href="/about.html">About</a></nav>
+<div class="wrap">
+<h1>Where old wallets hide on a Windows machine</h1>
+<p class="mut">22 November 2026 · 4 min read</p>
+
+<p>Every wallet app on Windows keeps its vault in your user profile, not next to the program. Uninstalling the app removes the executable and leaves the vault behind — which is why a laptop you stopped using in 2022 still has the keys to whatever was in it.</p>
+
+<p>These are the paths I keep finding, in the order I check them.</p>
+
+<h2>Exodus</h2>
+<pre>%APPDATA%\Exodus\exodus.wallet\</pre>
+<p>Two files matter: <code>seed.seco</code> and <code>storage.seco</code>. Both are encrypted with your Exodus password using scrypt + AES-GCM, so the folder is not readable on its own — but it is a complete, portable copy of the wallet. Copy it and you can restore the wallet on any machine that has the password. The password is the weak point, not the file.</p>
+
+<h2>Electrum</h2>
+<pre>%APPDATA%\Electrum\wallets\</pre>
+<p>Each wallet is a JSON file, one per wallet. Depending on how it was created it holds either an xprv (the extended private key, which regenerates every address) or a seed. These are frequently <em>not</em> encrypted if the user never set a password — open the file and look for <code>"xprv"</code> or a twelve-word list.</p>
+
+<h2>Ledger Live and Trezor Suite</h2>
+<pre>%APPDATA%\Ledger Live\      %APPDATA%\Trezor Suite\</pre>
+<p>No seed lives here — the cold device holds it. What these folders do tell you is that a hardware wallet exists and was used, which is a strong signal about the size of the portfolio, and the account xpubs inside let you watch the addresses.</p>
+
+<h2>Atomic, Coinomi, Wasabi, Sparrow</h2>
+<pre>%APPDATA%\Atomic\      %APPDATA%\Coinomi\      %APPDATA%\WasabiWallet\</pre>
+<p>All of them keep an encrypted store plus a small config. The interesting part is not the vault, it is the wallet <em>list</em>: which chains were actually funded, and whether the file was ever encrypted at all.</p>
+
+<h2>Browser wallet vaults</h2>
+<pre>%LOCALAPPDATA%\Google\Chrome\User Data\Default\Local Extension Settings\&lt;extension id&gt;\
+%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Local Extension Settings\&lt;extension id&gt;\</pre>
+<p>MetaMask, Phantom, Trust, Keplr and Coinbase Wallet are not files on your desktop — they are an extension plus an encrypted blob in the browser profile. The blob is a LevelDB record, and the password is the one you type on the padlock. It also means that a Chrome profile you copied to a new laptop in 2023 carries a wallet you may have forgotten.</p>
+
+<blockquote>A wallet you cannot see is still yours — and still spendable by anyone holding a copy of that folder.</blockquote>
+
+<h2>Why this matters more than a portfolio tracker</h2>
+<p>A tracker tells you what your current wallet is worth. It does not tell you that a second wallet, from a different year, is sitting in a folder on a machine that gets handed to a repair shop. The inventory is the boring part that catches the expensive mistakes: seeds in plain text next to the vault, three copies of the same profile, an unencrypted Electrum file from 2019.</p>
+
+<p>I built a small Windows tool that walks exactly these paths and lists what it finds — app name, vault path, whether it is encrypted. It is free, local, and it does not need your seed phrases: <a href="/desk.html">chain-verify.xyz/desk</a>.</p>
+
+<p class="mut" style="margin-top:34px">Written by ChainVerify Labs. Corrections welcome: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e794929797889593a7848f868e89ca9182958e819ec99f9e9d">[email&#160;protected]</a></p>
+</div><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body></html>
