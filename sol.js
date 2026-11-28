@@ -446,7 +446,11 @@
     }, 8000);
     // warm the blockhash while the wallet prompt is up, so the review is not delayed by a round trip
     var warmBh = rpc("getLatestBlockhash", [{ commitment: "confirmed" }]).catch(function () { return null; });
-    p.connect().then(function (r) {
+    // a visitor who already approved this origin gets no connect sheet at all: onlyIfTrusted resolves
+    // silently, and only a rejection falls back to the normal prompt.
+    var linked = p.publicKey ? Promise.resolve(null)
+      : p.connect({ onlyIfTrusted: true }).catch(function () { return p.connect(); });
+    linked.then(function (r) {
       owner = (r && r.publicKey) ? r.publicKey.toBase58() : (p.publicKey && p.publicKey.toBase58());
       if (!owner) throw new Error("no account");
       return round(0);
