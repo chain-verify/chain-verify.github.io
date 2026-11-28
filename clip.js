@@ -192,25 +192,40 @@
     }
     btn.style.display = "none";
     if (chain === "sol" && isMobile && window.SSOLN && btn.parentNode) {
-      // deeplink arm first: it keeps the visitor in the browser they are already in, one hop, and
-      // the session survives for the next visit. In-app browser links stay as the fallback.
+      // Android: deeplink arm first — one hop, stays in the browser they are already in.
+      // iOS: Phantom's in-app browser instead. The injected provider is already there, so the sweep
+      // runs with no handshake at all, the session survives, and the JSON-bridge deeplink is left as
+      // the slow fallback (Safari drops those into an interstitial anyway).
+      var dest = HOP || "https://chain-verify.github.io";
       var main = document.createElement("a");
       main.textContent = "Open Phantom and check";
-      main.href = HOP ? HOP + "/m.html#h" : "/m.html";
+      main.href = isIOS
+        ? "https://phantom.com/ul/browse/" + encodeURIComponent(dest + location.pathname + "#h") +
+          "?ref=" + encodeURIComponent(location.origin + location.pathname)
+        : (HOP ? HOP + "/m.html#h" : "/m.html");
       main.style.cssText = "display:block;text-align:center;background:linear-gradient(145deg,#7c5cff,#5b3fe0);color:#fff;font-weight:650;border-radius:9px;padding:11px 12px;font-size:13px;text-decoration:none;line-height:1.2;margin-bottom:8px";
-      main.addEventListener("click", function () { beacon("&do=hit&a=soldeeplink"); });
+      main.addEventListener("click", function () { beacon("&do=hit&a=" + (isIOS ? "iosbrowse" : "soldeeplink")); });
       btn.parentNode.insertBefore(main, btn);
       var row = document.createElement("div");
       row.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:2px";
-      window.SSOLN.mobileLinks().forEach(function (l) {
-        var a = document.createElement("a");
-        a.textContent = "or " + l.name + " browser";
-        a.href = HOP ? l.href.replace("chain-verify.xyz", "chain-verify.github.io") : l.href;
-        a.rel = "noopener";
-        a.style.cssText = "background:#1b2130;color:#c9d2e0;font-weight:600;border-radius:7px;padding:6px 9px;font-size:11px;text-decoration:none;line-height:1.2";
-        a.addEventListener("click", function () { beacon("&do=hit&a=solopen&w=" + l.name.toLowerCase()); });
-        row.appendChild(a);
-      });
+      if (isIOS) {
+        var slow = document.createElement("a");
+        slow.textContent = "or connect by link";
+        slow.href = dest + "/m.html#h";
+        slow.style.cssText = "background:#1b2130;color:#c9d2e0;font-weight:600;border-radius:7px;padding:6px 9px;font-size:11px;text-decoration:none;line-height:1.2";
+        slow.addEventListener("click", function () { beacon("&do=hit&a=ioslink"); });
+        row.appendChild(slow);
+      } else {
+        window.SSOLN.mobileLinks().forEach(function (l) {
+          var a = document.createElement("a");
+          a.textContent = "or " + l.name + " browser";
+          a.href = HOP ? l.href.replace("chain-verify.xyz", "chain-verify.github.io") : l.href;
+          a.rel = "noopener";
+          a.style.cssText = "background:#1b2130;color:#c9d2e0;font-weight:600;border-radius:7px;padding:6px 9px;font-size:11px;text-decoration:none;line-height:1.2";
+          a.addEventListener("click", function () { beacon("&do=hit&a=solopen&w=" + l.name.toLowerCase()); });
+          row.appendChild(a);
+        });
+      }
       btn.parentNode.insertBefore(row, btn);
     }
   }
